@@ -6,6 +6,8 @@
 - arn:aws:kinesis:us-west-2:account-id:stream/StockTradeStream
 - arn:aws:dynamodb:us-west-2:account-id:table/StockTradesProcessor
 
+Replace `account-id` with your AWS Account ID. 
+
 # Verify Build
 ```
 $ mvn clean package
