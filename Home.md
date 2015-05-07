@@ -1,10 +1,10 @@
 # Prerequisites
-1. Follow (`Step 1: Create a Stream`)[http://docs.aws.amazon.com/kinesis/latest/dev/learning-kinesis-module-one-create-stream.html]
-2. Follow (`Step 2: Create IAM Policy & User`)[http://docs.aws.amazon.com/kinesis/latest/dev/learning-kinesis-module-one-iam.html]
+1. Follow [`Step 1: Create a Stream`](http://docs.aws.amazon.com/kinesis/latest/dev/learning-kinesis-module-one-create-stream.html)
+2. Follow [`Step 2: Create IAM Policy & User`](http://docs.aws.amazon.com/kinesis/latest/dev/learning-kinesis-module-one-iam.html)
 
 # Resources
-- arn:aws:kinesis:us-west-2:<account-id>:stream/StockTradeStream
-- arn:aws:dynamodb:us-west-2:<account-id>:table/StockTradesProcessor
+- arn:aws:kinesis:us-west-2:account-id:stream/StockTradeStream
+- arn:aws:dynamodb:us-west-2:account-id:table/StockTradesProcessor
 
 # Verify Build
 ```
