@@ -1,4 +1,4 @@
-[Prerequisites and Resources]
+[[Prerequisites and Resources]]
 
 # Verify Build
 ```
