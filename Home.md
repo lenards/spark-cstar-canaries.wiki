@@ -6,7 +6,9 @@ $ mvn clean package
 
 # Start Producer
 ```
-$ mvn clean package org.codehaus.mojo:exec-maven-plugin:1.2.1:java -Dexec.mainClass="net.lenards.Producer" -Dexec.args="StockTradeStream us-west-2"
+$ mvn clean package org.codehaus.mojo:exec-maven-plugin:1.2.1:java \
+-Dexec.mainClass="net.lenards.Producer" \
+-Dexec.args="StockTradeStream us-west-2"
 ```
 
 # Attempt to submit Consumer
