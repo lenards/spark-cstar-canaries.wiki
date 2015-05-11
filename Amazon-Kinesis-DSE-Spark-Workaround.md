@@ -24,6 +24,7 @@ The resources found in DataStax Enterprise 4.6.5 are shown below:
 ./spark/lib/jetty-http-8.1.14.v20131031.jar
 ```
 
+##Action
 You only need to remove 2 jar files: 
 ```
 rm ./spark/lib/httpclient-4.1.2.jar
