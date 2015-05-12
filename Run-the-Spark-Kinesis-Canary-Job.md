@@ -97,4 +97,5 @@ cqlsh:canary> select * from eventrecord where key = 'test' and cmpkey = '650';
  test |    650 | 2015-05-12 10:34:41-0700 |   foo |   2
  test |    650 | 2015-05-12 10:34:40-0700 |   bar |   3
  test |    650 | 2015-05-12 10:34:38-0700 |   foo |   0
+...
 ```
