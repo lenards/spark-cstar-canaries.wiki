@@ -7,3 +7,4 @@
 - arn:aws:dynamodb:us-west-2:account-id:table/StockTradesProcessor
 
 Replace `account-id` with your AWS Account ID. 
+Replace `us-west-2` with your AWS Region (if that gives you better latency).
