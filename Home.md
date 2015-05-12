@@ -1,5 +1,5 @@
-[[Prerequisites and Resources]]
-[[Clone and Build]]
-[[Configure and Setup DSE]]
-[Perform Workaround](Amazon Kinesis DSE Spark Workaround)
+* [[Prerequisites and Resources]]
+* [[Clone and Build]]
+* [[Configure and Setup DSE]]
+* [Perform Workaround](Amazon Kinesis DSE Spark Workaround)
 
