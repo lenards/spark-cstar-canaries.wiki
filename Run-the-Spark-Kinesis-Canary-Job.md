@@ -1,4 +1,4 @@
-A "canary" is just a simple job that help test, exercise, or verify the configuration of a system (it's a sort of integration test). 
+*A "canary" is just a simple job that help test, exercise, or verify the configuration of a system (it's a sort of integration test).*
 
 Here, assuming we've done all the prerequisites, configuration, and a successful than you can move forward. 
 
