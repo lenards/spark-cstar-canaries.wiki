@@ -40,4 +40,61 @@ StockTradesProcessor StockTradeStream \
 kinesis.us-west-2.amazonaws.com us-west-2 
 ```
 
-Expect output like this
+Expect output like this:
+```
+...
+Command Line Arguments: [StockTradesProcessor, StockTradeStream, kinesis.us-west-2.amazonaws.com, us-west-2]
+Start Spark Stream Processing...
+15/05/12 10:34:01 WARN Worker: Received configuration for both region name as us-west-2, and Amazon Kinesis endpoint as kinesis.us-west-2.amazonaws.com. Amazon Kinesis endpoint will overwrite region name.
+-------------------------------------------
+Time: 1431452050000 ms
+-------------------------------------------
+
+-------------------------------------------
+Time: 1431452060000 ms
+-------------------------------------------
+
+-------------------------------------------
+Time: 1431452070000 ms
+-------------------------------------------
+
+-------------------------------------------
+Time: 1431452080000 ms
+-------------------------------------------
+EventRecord(test, 650, 1431450583000, bar, 0)
+EventRecord(test, 650, 1431450584000, bar, 7)
+EventRecord(test, 650, 1431450586000, foo, 5)
+EventRecord(test, 650, 1431451222000, qux, 9)
+EventRecord(test, 650, 1431451223000, qux, 2)
+EventRecord(test, 650, 1431451225000, baz, 7)
+EventRecord(test, 650, 1431451226000, bar, 0)
+EventRecord(test, 650, 1431451229000, bar, 4)
+EventRecord(test, 650, 1431451230000, baz, 1)
+EventRecord(test, 650, 1431451992000, qux, 6)
+...
+```
+
+# 3. Verify Consumption 
+
+Each of these `EventRecord` instances will be written into Cassandra. 
+
+We can verify that it was written using ``cqlsh``:
+```
+cqlsh:canary> select * from eventrecord where key = 'test' and cmpkey = '650';
+
+ key  | cmpkey | ts                       | event | num
+------+--------+--------------------------+-------+-----
+ test |    650 | 2015-05-12 10:34:55-0700 |   baz |   5
+ test |    650 | 2015-05-12 10:34:53-0700 |   qux |   7
+ test |    650 | 2015-05-12 10:34:52-0700 |   foo |   5
+ test |    650 | 2015-05-12 10:34:50-0700 |   qux |   4
+ test |    650 | 2015-05-12 10:34:49-0700 |   baz |   1
+ test |    650 | 2015-05-12 10:34:48-0700 |   foo |   6
+ test |    650 | 2015-05-12 10:34:46-0700 |   qux |   8
+ test |    650 | 2015-05-12 10:34:45-0700 |   foo |   3
+ test |    650 | 2015-05-12 10:34:43-0700 |   bar |   5
+ test |    650 | 2015-05-12 10:34:42-0700 |   bar |   1
+ test |    650 | 2015-05-12 10:34:41-0700 |   foo |   2
+ test |    650 | 2015-05-12 10:34:40-0700 |   bar |   3
+ test |    650 | 2015-05-12 10:34:38-0700 |   foo |   0
+```
